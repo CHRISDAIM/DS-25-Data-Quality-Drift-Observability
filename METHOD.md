@@ -1,0 +1,5 @@
+# Batch release contract
+
+Use Jan 1–21 as reference, Jan 22–31 as calibration and Feb 1–28 as unseen replay. Bin three features by reference quantiles, with separate missing-value bins. Population Stability Index (PSI) compares feature histograms; smooth sparse bins with 0.5 pseudocounts. The review threshold is the larger of 0.025 or the maximum calibration-day score. The fixed PSI 0.1 policy is only a workload comparator. Shifts due to day-of-week mix, prices or reporting changes can raise alerts even without errors. With no incident labels, no detection accuracy is claimed.
+
+Quarantine at more than 1% invalid numeric/zone rows per observed day or missing schema. This is a portfolio policy, not a TLC quality standard. Out-of-month pickups are not assigned to daily batches; unparseable timestamps are tracked separately. A production workflow should also gate file freshness and completeness, segment same weekday and monitor delayed ETA outcomes. Do not automatically retrain on a drift warning.

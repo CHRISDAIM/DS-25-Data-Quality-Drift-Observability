@@ -1,0 +1,437 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Operational validation</title><style>body{font:16px system-ui;background:#0c1727;color:#eef4ff;max-width:60rem;margin:2rem auto;padding:1rem}a{color:#7bd6e4}section,details{background:#172942;padding:1rem;margin:1rem 0;border-radius:.7rem}pre{overflow:auto;color:#b9d9ec;white-space:pre-wrap}summary{cursor:pointer;font-weight:bold}input,select{margin:0 .5em}</style><h1>Automated Data Quality and Drift Observability</h1><p>Trip batches; quarantine structural failures and review drift warnings separately.</p><a href='https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page'>Primary data and terms</a><details open><summary>decision</summary><pre>Quarantine malformed batches; review PSI warnings without assuming model drift.</pre></details><details open><summary>data_sha256</summary><pre>{
+  &quot;yellow_tripdata_2025-01.parquet&quot;: &quot;9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a&quot;,
+  &quot;yellow_tripdata_2025-02.parquet&quot;: &quot;037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3&quot;
+}</pre></details><details open><summary>validation</summary><pre>{
+  &quot;ref_rows&quot;: 2246640,
+  &quot;calibration_days&quot;: 10,
+  &quot;February_days&quot;: 28,
+  &quot;quarantines&quot;: 0,
+  &quot;calibrated_drift_warnings&quot;: 12,
+  &quot;fixed_PSI_0.1_warnings&quot;: 5,
+  &quot;threshold&quot;: 0.051969,
+  &quot;timestamp_nulls_outside_dated_batches&quot;: {
+    &quot;yellow_tripdata_2025-01.parquet&quot;: 0,
+    &quot;yellow_tripdata_2025-02.parquet&quot;: 0
+  }
+}</pre></details><details open><summary>batches</summary><pre>[
+  {
+    &quot;day&quot;: &quot;2025-02-01&quot;,
+    &quot;rows&quot;: 148649,
+    &quot;invalid_rows&quot;: 17,
+    &quot;invalid_share&quot;: 0.0001143633660502257,
+    &quot;passenger_count_missing&quot;: 0.25785575415912654,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.033043,
+      &quot;fare_amount&quot;: 0.025265,
+      &quot;passenger_count&quot;: 0.095484
+    },
+    &quot;max_psi&quot;: 0.095484,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-02&quot;,
+    &quot;rows&quot;: 123646,
+    &quot;invalid_rows&quot;: 26,
+    &quot;invalid_share&quot;: 0.0002102777283535254,
+    &quot;passenger_count_missing&quot;: 0.2662277793054365,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.016631,
+      &quot;fare_amount&quot;: 0.003002,
+      &quot;passenger_count&quot;: 0.098559
+    },
+    &quot;max_psi&quot;: 0.098559,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-03&quot;,
+    &quot;rows&quot;: 98476,
+    &quot;invalid_rows&quot;: 17,
+    &quot;invalid_share&quot;: 0.00017263089483732076,
+    &quot;passenger_count_missing&quot;: 0.14799545066818312,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.001354,
+      &quot;fare_amount&quot;: 0.001234,
+      &quot;passenger_count&quot;: 0.018683
+    },
+    &quot;max_psi&quot;: 0.018683,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-04&quot;,
+    &quot;rows&quot;: 119863,
+    &quot;invalid_rows&quot;: 18,
+    &quot;invalid_share&quot;: 0.00015017144573387952,
+    &quot;passenger_count_missing&quot;: 0.15587796067176693,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.006992,
+      &quot;fare_amount&quot;: 0.007492,
+      &quot;passenger_count&quot;: 0.029849
+    },
+    &quot;max_psi&quot;: 0.029849,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-05&quot;,
+    &quot;rows&quot;: 128369,
+    &quot;invalid_rows&quot;: 10,
+    &quot;invalid_share&quot;: 7.790042767334793e-05,
+    &quot;passenger_count_missing&quot;: 0.1635129976863573,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.006212,
+      &quot;fare_amount&quot;: 0.012783,
+      &quot;passenger_count&quot;: 0.033298
+    },
+    &quot;max_psi&quot;: 0.033298,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-06&quot;,
+    &quot;rows&quot;: 126082,
+    &quot;invalid_rows&quot;: 15,
+    &quot;invalid_share&quot;: 0.00011897019400072969,
+    &quot;passenger_count_missing&quot;: 0.17749559810282198,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.006147,
+      &quot;fare_amount&quot;: 0.010526,
+      &quot;passenger_count&quot;: 0.028969
+    },
+    &quot;max_psi&quot;: 0.028969,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-07&quot;,
+    &quot;rows&quot;: 138099,
+    &quot;invalid_rows&quot;: 18,
+    &quot;invalid_share&quot;: 0.0001303412769100428,
+    &quot;passenger_count_missing&quot;: 0.20890810215859637,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.01063,
+      &quot;fare_amount&quot;: 0.007914,
+      &quot;passenger_count&quot;: 0.032874
+    },
+    &quot;max_psi&quot;: 0.032874,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-08&quot;,
+    &quot;rows&quot;: 146049,
+    &quot;invalid_rows&quot;: 28,
+    &quot;invalid_share&quot;: 0.00019171647871604736,
+    &quot;passenger_count_missing&quot;: 0.26392512102102716,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.031854,
+      &quot;fare_amount&quot;: 0.029789,
+      &quot;passenger_count&quot;: 0.097987
+    },
+    &quot;max_psi&quot;: 0.097987,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-09&quot;,
+    &quot;rows&quot;: 123431,
+    &quot;invalid_rows&quot;: 29,
+    &quot;invalid_share&quot;: 0.00023494908086299228,
+    &quot;passenger_count_missing&quot;: 0.3494746052450357,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.033141,
+      &quot;fare_amount&quot;: 0.021398,
+      &quot;passenger_count&quot;: 0.243082
+    },
+    &quot;max_psi&quot;: 0.243082,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-10&quot;,
+    &quot;rows&quot;: 108569,
+    &quot;invalid_rows&quot;: 19,
+    &quot;invalid_share&quot;: 0.00017500391456124677,
+    &quot;passenger_count_missing&quot;: 0.17680000736858587,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.0016,
+      &quot;fare_amount&quot;: 0.002786,
+      &quot;passenger_count&quot;: 0.027915
+    },
+    &quot;max_psi&quot;: 0.027915,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-11&quot;,
+    &quot;rows&quot;: 125526,
+    &quot;invalid_rows&quot;: 15,
+    &quot;invalid_share&quot;: 0.00011949715596768797,
+    &quot;passenger_count_missing&quot;: 0.19235058872265506,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.009566,
+      &quot;fare_amount&quot;: 0.014528,
+      &quot;passenger_count&quot;: 0.04986
+    },
+    &quot;max_psi&quot;: 0.04986,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-12&quot;,
+    &quot;rows&quot;: 128920,
+    &quot;invalid_rows&quot;: 14,
+    &quot;invalid_share&quot;: 0.0001085944771951598,
+    &quot;passenger_count_missing&quot;: 0.20862550418864412,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.009226,
+      &quot;fare_amount&quot;: 0.013586,
+      &quot;passenger_count&quot;: 0.059003
+    },
+    &quot;max_psi&quot;: 0.059003,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-13&quot;,
+    &quot;rows&quot;: 142760,
+    &quot;invalid_rows&quot;: 12,
+    &quot;invalid_share&quot;: 8.405715886803026e-05,
+    &quot;passenger_count_missing&quot;: 0.23737041188007846,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.008509,
+      &quot;fare_amount&quot;: 0.014864,
+      &quot;passenger_count&quot;: 0.077964
+    },
+    &quot;max_psi&quot;: 0.077964,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-14&quot;,
+    &quot;rows&quot;: 158575,
+    &quot;invalid_rows&quot;: 29,
+    &quot;invalid_share&quot;: 0.00018287876399180198,
+    &quot;passenger_count_missing&quot;: 0.3085101686898944,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.019155,
+      &quot;fare_amount&quot;: 0.035558,
+      &quot;passenger_count&quot;: 0.163454
+    },
+    &quot;max_psi&quot;: 0.163454,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-15&quot;,
+    &quot;rows&quot;: 148473,
+    &quot;invalid_rows&quot;: 14,
+    &quot;invalid_share&quot;: 9.429323850127633e-05,
+    &quot;passenger_count_missing&quot;: 0.33238366571699907,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.031438,
+      &quot;fare_amount&quot;: 0.031322,
+      &quot;passenger_count&quot;: 0.224161
+    },
+    &quot;max_psi&quot;: 0.224161,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-16&quot;,
+    &quot;rows&quot;: 113726,
+    &quot;invalid_rows&quot;: 28,
+    &quot;invalid_share&quot;: 0.0002462057928705837,
+    &quot;passenger_count_missing&quot;: 0.3288869739549443,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.026711,
+      &quot;fare_amount&quot;: 0.015277,
+      &quot;passenger_count&quot;: 0.216236
+    },
+    &quot;max_psi&quot;: 0.216236,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-17&quot;,
+    &quot;rows&quot;: 94574,
+    &quot;invalid_rows&quot;: 20,
+    &quot;invalid_share&quot;: 0.00021147461247277265,
+    &quot;passenger_count_missing&quot;: 0.19993867236238289,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.019558,
+      &quot;fare_amount&quot;: 0.017237,
+      &quot;passenger_count&quot;: 0.023933
+    },
+    &quot;max_psi&quot;: 0.023933,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-18&quot;,
+    &quot;rows&quot;: 117355,
+    &quot;invalid_rows&quot;: 20,
+    &quot;invalid_share&quot;: 0.0001704230752843935,
+    &quot;passenger_count_missing&quot;: 0.17032082143922286,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.002625,
+      &quot;fare_amount&quot;: 0.000942,
+      &quot;passenger_count&quot;: 0.017712
+    },
+    &quot;max_psi&quot;: 0.017712,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-19&quot;,
+    &quot;rows&quot;: 123679,
+    &quot;invalid_rows&quot;: 22,
+    &quot;invalid_share&quot;: 0.00017787983408662747,
+    &quot;passenger_count_missing&quot;: 0.17626274468583997,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.005434,
+      &quot;fare_amount&quot;: 0.004614,
+      &quot;passenger_count&quot;: 0.024261
+    },
+    &quot;max_psi&quot;: 0.024261,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-20&quot;,
+    &quot;rows&quot;: 142246,
+    &quot;invalid_rows&quot;: 19,
+    &quot;invalid_share&quot;: 0.00013357141852846476,
+    &quot;passenger_count_missing&quot;: 0.2169973145114801,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.010938,
+      &quot;fare_amount&quot;: 0.010536,
+      &quot;passenger_count&quot;: 0.049672
+    },
+    &quot;max_psi&quot;: 0.049672,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-21&quot;,
+    &quot;rows&quot;: 133980,
+    &quot;invalid_rows&quot;: 17,
+    &quot;invalid_share&quot;: 0.00012688460964323033,
+    &quot;passenger_count_missing&quot;: 0.21727123451261382,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.006436,
+      &quot;fare_amount&quot;: 0.004302,
+      &quot;passenger_count&quot;: 0.038518
+    },
+    &quot;max_psi&quot;: 0.038518,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-22&quot;,
+    &quot;rows&quot;: 141862,
+    &quot;invalid_rows&quot;: 23,
+    &quot;invalid_share&quot;: 0.0001621293933541047,
+    &quot;passenger_count_missing&quot;: 0.28123810463690063,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.033512,
+      &quot;fare_amount&quot;: 0.022951,
+      &quot;passenger_count&quot;: 0.131219
+    },
+    &quot;max_psi&quot;: 0.131219,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-23&quot;,
+    &quot;rows&quot;: 108970,
+    &quot;invalid_rows&quot;: 22,
+    &quot;invalid_share&quot;: 0.0002018904285583188,
+    &quot;passenger_count_missing&quot;: 0.24138753785445535,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.035408,
+      &quot;fare_amount&quot;: 0.007247,
+      &quot;passenger_count&quot;: 0.067976
+    },
+    &quot;max_psi&quot;: 0.067976,
+    &quot;decision&quot;: &quot;review&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-24&quot;,
+    &quot;rows&quot;: 97348,
+    &quot;invalid_rows&quot;: 18,
+    &quot;invalid_share&quot;: 0.00018490364465628467,
+    &quot;passenger_count_missing&quot;: 0.14527263015162098,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.005,
+      &quot;fare_amount&quot;: 0.00445,
+      &quot;passenger_count&quot;: 0.019395
+    },
+    &quot;max_psi&quot;: 0.019395,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-25&quot;,
+    &quot;rows&quot;: 115804,
+    &quot;invalid_rows&quot;: 18,
+    &quot;invalid_share&quot;: 0.00015543504542157437,
+    &quot;passenger_count_missing&quot;: 0.15744706573175365,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.001705,
+      &quot;fare_amount&quot;: 0.005585,
+      &quot;passenger_count&quot;: 0.030367
+    },
+    &quot;max_psi&quot;: 0.030367,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-26&quot;,
+    &quot;rows&quot;: 128974,
+    &quot;invalid_rows&quot;: 25,
+    &quot;invalid_share&quot;: 0.0001938375176392141,
+    &quot;passenger_count_missing&quot;: 0.17599671251570084,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.001946,
+      &quot;fare_amount&quot;: 0.010595,
+      &quot;passenger_count&quot;: 0.033985
+    },
+    &quot;max_psi&quot;: 0.033985,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-27&quot;,
+    &quot;rows&quot;: 144052,
+    &quot;invalid_rows&quot;: 13,
+    &quot;invalid_share&quot;: 9.024518923721989e-05,
+    &quot;passenger_count_missing&quot;: 0.19950434565295866,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.003692,
+      &quot;fare_amount&quot;: 0.014193,
+      &quot;passenger_count&quot;: 0.040426
+    },
+    &quot;max_psi&quot;: 0.040426,
+    &quot;decision&quot;: &quot;accept&quot;
+  },
+  {
+    &quot;day&quot;: &quot;2025-02-28&quot;,
+    &quot;rows&quot;: 149455,
+    &quot;invalid_rows&quot;: 20,
+    &quot;invalid_share&quot;: 0.0001338195443444515,
+    &quot;passenger_count_missing&quot;: 0.2545515372520157,
+    &quot;quarantine&quot;: false,
+    &quot;psi&quot;: {
+      &quot;trip_distance&quot;: 0.009184,
+      &quot;fare_amount&quot;: 0.013501,
+      &quot;passenger_count&quot;: 0.081587
+    },
+    &quot;max_psi&quot;: 0.081587,
+    &quot;decision&quot;: &quot;review&quot;
+  }
+]</pre></details></html>

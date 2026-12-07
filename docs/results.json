@@ -1,0 +1,442 @@
+{
+  "decision": "Quarantine malformed batches; review PSI warnings without assuming model drift.",
+  "data_sha256": {
+    "yellow_tripdata_2025-01.parquet": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+    "yellow_tripdata_2025-02.parquet": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3"
+  },
+  "validation": {
+    "ref_rows": 2246640,
+    "calibration_days": 10,
+    "February_days": 28,
+    "quarantines": 0,
+    "calibrated_drift_warnings": 12,
+    "fixed_PSI_0.1_warnings": 5,
+    "threshold": 0.051969,
+    "timestamp_nulls_outside_dated_batches": {
+      "yellow_tripdata_2025-01.parquet": 0,
+      "yellow_tripdata_2025-02.parquet": 0
+    }
+  },
+  "batches": [
+    {
+      "day": "2025-02-01",
+      "rows": 148649,
+      "invalid_rows": 17,
+      "invalid_share": 0.0001143633660502257,
+      "passenger_count_missing": 0.25785575415912654,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.033043,
+        "fare_amount": 0.025265,
+        "passenger_count": 0.095484
+      },
+      "max_psi": 0.095484,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-02",
+      "rows": 123646,
+      "invalid_rows": 26,
+      "invalid_share": 0.0002102777283535254,
+      "passenger_count_missing": 0.2662277793054365,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.016631,
+        "fare_amount": 0.003002,
+        "passenger_count": 0.098559
+      },
+      "max_psi": 0.098559,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-03",
+      "rows": 98476,
+      "invalid_rows": 17,
+      "invalid_share": 0.00017263089483732076,
+      "passenger_count_missing": 0.14799545066818312,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.001354,
+        "fare_amount": 0.001234,
+        "passenger_count": 0.018683
+      },
+      "max_psi": 0.018683,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-04",
+      "rows": 119863,
+      "invalid_rows": 18,
+      "invalid_share": 0.00015017144573387952,
+      "passenger_count_missing": 0.15587796067176693,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.006992,
+        "fare_amount": 0.007492,
+        "passenger_count": 0.029849
+      },
+      "max_psi": 0.029849,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-05",
+      "rows": 128369,
+      "invalid_rows": 10,
+      "invalid_share": 7.790042767334793e-05,
+      "passenger_count_missing": 0.1635129976863573,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.006212,
+        "fare_amount": 0.012783,
+        "passenger_count": 0.033298
+      },
+      "max_psi": 0.033298,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-06",
+      "rows": 126082,
+      "invalid_rows": 15,
+      "invalid_share": 0.00011897019400072969,
+      "passenger_count_missing": 0.17749559810282198,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.006147,
+        "fare_amount": 0.010526,
+        "passenger_count": 0.028969
+      },
+      "max_psi": 0.028969,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-07",
+      "rows": 138099,
+      "invalid_rows": 18,
+      "invalid_share": 0.0001303412769100428,
+      "passenger_count_missing": 0.20890810215859637,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.01063,
+        "fare_amount": 0.007914,
+        "passenger_count": 0.032874
+      },
+      "max_psi": 0.032874,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-08",
+      "rows": 146049,
+      "invalid_rows": 28,
+      "invalid_share": 0.00019171647871604736,
+      "passenger_count_missing": 0.26392512102102716,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.031854,
+        "fare_amount": 0.029789,
+        "passenger_count": 0.097987
+      },
+      "max_psi": 0.097987,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-09",
+      "rows": 123431,
+      "invalid_rows": 29,
+      "invalid_share": 0.00023494908086299228,
+      "passenger_count_missing": 0.3494746052450357,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.033141,
+        "fare_amount": 0.021398,
+        "passenger_count": 0.243082
+      },
+      "max_psi": 0.243082,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-10",
+      "rows": 108569,
+      "invalid_rows": 19,
+      "invalid_share": 0.00017500391456124677,
+      "passenger_count_missing": 0.17680000736858587,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.0016,
+        "fare_amount": 0.002786,
+        "passenger_count": 0.027915
+      },
+      "max_psi": 0.027915,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-11",
+      "rows": 125526,
+      "invalid_rows": 15,
+      "invalid_share": 0.00011949715596768797,
+      "passenger_count_missing": 0.19235058872265506,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.009566,
+        "fare_amount": 0.014528,
+        "passenger_count": 0.04986
+      },
+      "max_psi": 0.04986,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-12",
+      "rows": 128920,
+      "invalid_rows": 14,
+      "invalid_share": 0.0001085944771951598,
+      "passenger_count_missing": 0.20862550418864412,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.009226,
+        "fare_amount": 0.013586,
+        "passenger_count": 0.059003
+      },
+      "max_psi": 0.059003,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-13",
+      "rows": 142760,
+      "invalid_rows": 12,
+      "invalid_share": 8.405715886803026e-05,
+      "passenger_count_missing": 0.23737041188007846,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.008509,
+        "fare_amount": 0.014864,
+        "passenger_count": 0.077964
+      },
+      "max_psi": 0.077964,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-14",
+      "rows": 158575,
+      "invalid_rows": 29,
+      "invalid_share": 0.00018287876399180198,
+      "passenger_count_missing": 0.3085101686898944,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.019155,
+        "fare_amount": 0.035558,
+        "passenger_count": 0.163454
+      },
+      "max_psi": 0.163454,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-15",
+      "rows": 148473,
+      "invalid_rows": 14,
+      "invalid_share": 9.429323850127633e-05,
+      "passenger_count_missing": 0.33238366571699907,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.031438,
+        "fare_amount": 0.031322,
+        "passenger_count": 0.224161
+      },
+      "max_psi": 0.224161,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-16",
+      "rows": 113726,
+      "invalid_rows": 28,
+      "invalid_share": 0.0002462057928705837,
+      "passenger_count_missing": 0.3288869739549443,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.026711,
+        "fare_amount": 0.015277,
+        "passenger_count": 0.216236
+      },
+      "max_psi": 0.216236,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-17",
+      "rows": 94574,
+      "invalid_rows": 20,
+      "invalid_share": 0.00021147461247277265,
+      "passenger_count_missing": 0.19993867236238289,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.019558,
+        "fare_amount": 0.017237,
+        "passenger_count": 0.023933
+      },
+      "max_psi": 0.023933,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-18",
+      "rows": 117355,
+      "invalid_rows": 20,
+      "invalid_share": 0.0001704230752843935,
+      "passenger_count_missing": 0.17032082143922286,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.002625,
+        "fare_amount": 0.000942,
+        "passenger_count": 0.017712
+      },
+      "max_psi": 0.017712,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-19",
+      "rows": 123679,
+      "invalid_rows": 22,
+      "invalid_share": 0.00017787983408662747,
+      "passenger_count_missing": 0.17626274468583997,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.005434,
+        "fare_amount": 0.004614,
+        "passenger_count": 0.024261
+      },
+      "max_psi": 0.024261,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-20",
+      "rows": 142246,
+      "invalid_rows": 19,
+      "invalid_share": 0.00013357141852846476,
+      "passenger_count_missing": 0.2169973145114801,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.010938,
+        "fare_amount": 0.010536,
+        "passenger_count": 0.049672
+      },
+      "max_psi": 0.049672,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-21",
+      "rows": 133980,
+      "invalid_rows": 17,
+      "invalid_share": 0.00012688460964323033,
+      "passenger_count_missing": 0.21727123451261382,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.006436,
+        "fare_amount": 0.004302,
+        "passenger_count": 0.038518
+      },
+      "max_psi": 0.038518,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-22",
+      "rows": 141862,
+      "invalid_rows": 23,
+      "invalid_share": 0.0001621293933541047,
+      "passenger_count_missing": 0.28123810463690063,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.033512,
+        "fare_amount": 0.022951,
+        "passenger_count": 0.131219
+      },
+      "max_psi": 0.131219,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-23",
+      "rows": 108970,
+      "invalid_rows": 22,
+      "invalid_share": 0.0002018904285583188,
+      "passenger_count_missing": 0.24138753785445535,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.035408,
+        "fare_amount": 0.007247,
+        "passenger_count": 0.067976
+      },
+      "max_psi": 0.067976,
+      "decision": "review"
+    },
+    {
+      "day": "2025-02-24",
+      "rows": 97348,
+      "invalid_rows": 18,
+      "invalid_share": 0.00018490364465628467,
+      "passenger_count_missing": 0.14527263015162098,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.005,
+        "fare_amount": 0.00445,
+        "passenger_count": 0.019395
+      },
+      "max_psi": 0.019395,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-25",
+      "rows": 115804,
+      "invalid_rows": 18,
+      "invalid_share": 0.00015543504542157437,
+      "passenger_count_missing": 0.15744706573175365,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.001705,
+        "fare_amount": 0.005585,
+        "passenger_count": 0.030367
+      },
+      "max_psi": 0.030367,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-26",
+      "rows": 128974,
+      "invalid_rows": 25,
+      "invalid_share": 0.0001938375176392141,
+      "passenger_count_missing": 0.17599671251570084,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.001946,
+        "fare_amount": 0.010595,
+        "passenger_count": 0.033985
+      },
+      "max_psi": 0.033985,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-27",
+      "rows": 144052,
+      "invalid_rows": 13,
+      "invalid_share": 9.024518923721989e-05,
+      "passenger_count_missing": 0.19950434565295866,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.003692,
+        "fare_amount": 0.014193,
+        "passenger_count": 0.040426
+      },
+      "max_psi": 0.040426,
+      "decision": "accept"
+    },
+    {
+      "day": "2025-02-28",
+      "rows": 149455,
+      "invalid_rows": 20,
+      "invalid_share": 0.0001338195443444515,
+      "passenger_count_missing": 0.2545515372520157,
+      "quarantine": false,
+      "psi": {
+        "trip_distance": 0.009184,
+        "fare_amount": 0.013501,
+        "passenger_count": 0.081587
+      },
+      "max_psi": 0.081587,
+      "decision": "review"
+    }
+  ]
+}
